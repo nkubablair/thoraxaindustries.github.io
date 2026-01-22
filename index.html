@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thoraxa Industries | Engineering Intelligence That Moves and Cares</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a192f;
+            color: #e6f1ff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 30px 0;
+            background-color: rgba(10, 25, 47, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1a3a5f;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            color: #64ffda;
+            font-size: 2.2rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #64ffda;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: #a8b2d1;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            background: linear-gradient(to bottom, #0a192f, #0c2442);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #e6f1ff;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: #64ffda;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #a8b2d1;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: transparent;
+            color: #64ffda;
+            border: 1px solid #64ffda;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .cta-button:hover {
+            background-color: rgba(100, 255, 218, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.1);
+        }
+        
+        /* Company Info Section */
+        .company-info {
+            padding: 80px 0;
+            background-color: #112240;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #64ffda;
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: #64ffda;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .info-card {
+            background-color: #0a192f;
+            border-radius: 8px;
+            padding: 30px;
+            border: 1px solid #1a3a5f;
+            transition: transform 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: #64ffda;
+        }
+        
+        .info-card i {
+            font-size: 2.5rem;
+            color: #64ffda;
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #e6f1ff;
+        }
+        
+        .info-card p {
+            color: #a8b2d1;
+            font-size: 1rem;
+        }
+        
+        /* Investor Section */
+        .investor-section {
+            padding: 80px 0;
+            background-color: #0a192f;
+            text-align: center;
+        }
+        
+        .brochure-card {
+            background-color: #112240;
+            border-radius: 10px;
+            padding: 50px 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid #64ffda;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .brochure-card h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #64ffda;
+        }
+        
+        .brochure-card p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #a8b2d1;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .brochure-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #64ffda;
+            color: #0a192f;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .brochure-button:hover {
+            background-color: #52e0c4;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(100, 255, 218, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #020c1b;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #1a3a5f;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer-logo {
+            color: #64ffda;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .footer-text {
+            color: #a8b2d1;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+        }
+        
+        .copyright {
+            color: #5d6d87;
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>THORAXA INDUSTRIES</h1>
+                        <p>Engineering Intelligence That Moves and Cares</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Pioneering the Future of <span>Intelligent Robotics</span></h1>
+            <p>We develop advanced robotic systems that combine precision engineering with empathetic AI to revolutionize healthcare, manufacturing, and daily living.</p>
+            <a href="#investor" class="cta-button">
+                <i class="fas fa-chart-line"></i> Investor Information
+            </a>
+        </div>
+    </section>
+
+    <!-- Company Info Section -->
+    <section class="company-info">
+        <div class="container">
+            <h2 class="section-title">Our Core Technologies</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Adaptive AI Systems</h3>
+                    <p>Our proprietary neural networks enable robots to learn and adapt to complex environments in real-time, making them more efficient and intuitive.</p>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Human-Robot Collaboration</h3>
+                    <p>We design robotic systems that work safely alongside humans, enhancing capabilities while maintaining the highest safety standards.</p>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Healthcare Robotics</h3>
+                    <p>From surgical assistance to rehabilitation, our medical robots are transforming patient care with precision and compassion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investor Section -->
+    <section id="investor" class="investor-section">
+        <div class="container">
+            <div class="brochure-card">
+                <h2>Investor Information</h2>
+                <p>Thoraxa Industries is at the forefront of the robotics revolution. We're seeking visionary investors to join us in shaping the future of intelligent automation. Our detailed investor brochure contains comprehensive information about our technology roadmap, market opportunities, and financial projections.</p>
+                
+                <a href="thoraxa industries investor brochure.pdf" target="_blank" class="brochure-button">
+                    <i class="fas fa-file-pdf"></i> View Investor Brochure
+                </a>
+                
+                <p style="margin-top: 30px; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> PDF will open in a new window
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">THORAXA INDUSTRIES</div>
+                <p class="footer-text">Engineering Intelligence That Moves and Cares. Transforming industries and improving lives through advanced robotics and AI systems.</p>
+                <p class="copyright">© 2023 Thoraxa Industries. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add subtle animation to info cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe info cards for animation
+        document.querySelectorAll('.info-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
